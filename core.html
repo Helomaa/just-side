@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F Games™ · вход</title>
+  <!-- Inter по-прежнему идеален -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000000;
+      background-image: radial-gradient(circle at 30% 40%, #1a1a1a 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, #111111 0%, transparent 50%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      line-height: 1.5;
+      padding: 1.5rem;
+    }
+
+    /* контейнер — абсолютно монохромный, только оттенки серого */
+    .login-container {
+      max-width: 400px;
+      width: 100%;
+      background: #0a0a0a;
+      border: 1px solid #2a2a2a;
+      border-radius: 48px;
+      padding: 2.8rem 2.5rem 3rem;
+      box-shadow: 0 30px 50px -20px #000000, 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .login-container:hover {
+      border-color: #444444;
+      box-shadow: 0 35px 60px -25px #000000, 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    }
+
+    /* бренд — только белый и серый */
+    .brand {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .logo {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: inline-block;
+    }
+
+    .tm {
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #222222;
+      color: #cccccc;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      margin-left: 4px;
+      vertical-align: super;
+      border: 1px solid #3a3a3a;
+    }
+
+    .greeting {
+      color: #999999;
+      font-size: 1rem;
+      margin-top: 0.6rem;
+      font-weight: 400;
+    }
+
+    /* поля формы — черное/белое, без цвета */
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #aaaaaa;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    .input-field {
+      width: 100%;
+      background: #111111;
+      border: 1px solid #333333;
+      border-radius: 30px;
+      padding: 1rem 1.6rem;
+      font-size: 1rem;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .input-field:focus {
+      border-color: #666666;
+      background: #181818;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05);
+    }
+
+    .input-field::placeholder {
+      color: #555555;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+
+    /* экстра — полностью градации серого */
+    .form-extra {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.8rem 0 2.2rem;
+      font-size: 0.9rem;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #bbbbbb;
+    }
+
+    .checkbox input {
+      width: 16px;
+      height: 16px;
+      background: #222222;
+      border: 1px solid #444444;
+      accent-color: #888888;
+    }
+
+    .forgot-link {
+      color: #bbbbbb;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed #444444;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: #ffffff;
+      border-bottom-color: #888888;
+    }
+
+    /* кнопка — строго черно-белая */
+    .login-btn {
+      background: transparent;
+      border: 1.5px solid #444444;
+      border-radius: 60px;
+      padding: 1rem 1.8rem;
+      width: 100%;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #eeeeee;
+      cursor: default;
+      transition: 0.2s;
+      backdrop-filter: blur(5px);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 18px -10px #000000;
+      margin-bottom: 2rem;
+    }
+
+    .login-btn:hover {
+      background: #1a1a1a;
+      border-color: #777777;
+      color: #ffffff;
+      box-shadow: 0 12px 22px -12px #000000;
+    }
+
+    /* дивайдер и соцсети — без цвета */
+    .alt-divider {
+      text-align: center;
+      color: #666666;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .alt-divider::before,
+    .alt-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #333333;
+      display: inline-block;
+      width: 30px;
+      margin: 0 10px;
+      vertical-align: middle;
+    }
+
+    .social-min {
+      display: flex;
+      justify-content: center;
+      gap: 2.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .social-item {
+      color: #666666;
+      font-size: 1.4rem;
+      transition: color 0.2s, transform 0.1s;
+      cursor: default;
+      filter: grayscale(100%);
+    }
+
+    .social-item:hover {
+      color: #dddddd;
+      transform: scale(1.05);
+    }
+
+    /* ссылка на регистрацию */
+    .signup-prompt {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #888888;
+      border-top: 1px solid #2a2a2a;
+      padding-top: 1.8rem;
+    }
+
+    .signup-prompt a {
+      color: #eeeeee;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid #555555;
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .signup-prompt a:hover {
+      color: #ffffff;
+      border-bottom-color: #aaaaaa;
+    }
+
+    /* футер — почти незаметен */
+    .foot-note {
+      margin-top: 2rem;
+      text-align: center;
+      color: #444444;
+      font-size: 0.7rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* кастомные иконки соцсетей — чисто символически, без цвета */
+    .social-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #151515;
+      border: 1px solid #333333;
+      transition: 0.2s;
+    }
+
+    .social-item:hover {
+      background: #252525;
+      border-color: #666666;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <!-- заголовок: только черный и белый -->
+    <div class="brand">
+      <div>
+        <span class="logo">F Games</span><span class="tm">™</span>
+      </div>
+      <div class="greeting">вход в аккаунт</div>
+    </div>
+
+    <!-- форма -->
+    <div class="input-group">
+      <label>email / ник</label>
+      <input class="input-field" type="text" placeholder="username">
+    </div>
+
+    <div class="input-group">
+      <label>пароль</label>
+      <input class="input-field" type="password" placeholder="••••••••">
+    </div>
+
+    <!-- опции -->
+    <div class="form-extra">
+      <label class="checkbox">
+        <input type="checkbox" checked> запомнить
+      </label>
+      <a href="#" class="forgot-link">забыли пароль?</a>
+    </div>
+
+    <!-- кнопка -->
+    <button class="login-btn" disabled>войти</button>
+
+    <!-- альтернативный вход (монохромные иконки) -->
+    <div class="alt-divider">или</div>
+    <div class="social-min">
+      <span class="social-item">G</span>
+      <span class="social-item">F</span>
+      <span class="social-item">X</span>
+      <span class="social-item">D</span>
+    </div>
+
+    <!-- регистрация -->
+    <div class="signup-prompt">
+      <span>нет аккаунта? </span><a href="#">создать</a>
+    </div>
+
+    <div class="foot-note">
+      F Games™ · pure black
+    </div>
+  </div>
+</body>
+</html>
